@@ -208,7 +208,7 @@
             <tr>
                 <td style="width: 50%; padding: 7px 10px; border-right: 1px solid #CBD5E1; vertical-align: top;">
                     <div><span class="muted">Kepada:</span> <strong>{{ $klienData['nama'] ?? 'Klien' }}</strong></div>
-                    @if (! empty($klienData['perusahaan'])) <div class="muted">Perusahaan: {{ $klienData['perusahaan'] }}</div> @endif
+                    @if (! empty($klienData['perusahaan'])) <div class="muted">Perusahaan / Instansi: {{ $klienData['perusahaan'] }}</div> @endif
                 </td>
                 <td style="width: 50%; padding: 7px 10px; vertical-align: top;">
                     <div><span class="muted">Jatuh Tempo:</span> <strong>{{ $invoice->tanggal_jatuh_tempo?->translatedFormat('d F Y') ?? '-' }}</strong></div>

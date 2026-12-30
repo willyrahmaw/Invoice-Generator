@@ -822,7 +822,7 @@
                 required
             />
             <x-form.input
-                label="Perusahaan (Opsional)"
+                label="Perusahaan / Instansi (Opsional)"
                 name="klienBaruPerusahaan"
                 wire:model="klienBaruPerusahaan"
                 placeholder="Contoh: Kopi Senja Indonesia"

@@ -117,7 +117,7 @@
                 <x-ui.table>
                     <x-slot:head>
                         <th class="px-5 py-3.5">Klien</th>
-                        <th class="px-5 py-3.5">Perusahaan</th>
+                        <th class="px-5 py-3.5">Perusahaan / Instansi</th>
                         <th class="px-5 py-3.5">Kontak</th>
                         <th class="px-5 py-3.5 text-center">Invoice</th>
                         <th class="px-5 py-3.5 text-right">Ringkasan Tagihan</th>
@@ -265,7 +265,7 @@
                 required
             />
             <x-form.input
-                label="Perusahaan (Opsional)"
+                label="Perusahaan / Instansi (Opsional)"
                 name="perusahaan"
                 wire:model="perusahaan"
                 placeholder="Contoh: Kopi Senja Indonesia"
