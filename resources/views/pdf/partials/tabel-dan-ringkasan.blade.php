@@ -133,6 +133,25 @@
     @endif
 @endif
 
+@if ($invoice->pembayarans->isNotEmpty())
+    <div style="margin-top: 14px; padding: 9px 11px; background-color: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; font-size: 10px;">
+        <div class="section-label" style="color: #166534;">Riwayat Pembayaran</div>
+        <table>
+            @foreach ($invoice->pembayarans as $bayar)
+                <tr>
+                    <td style="padding: 2px 0; color: #0F172A;">
+                        {{ $bayar->tanggal_bayar?->translatedFormat('d F Y') ?? '-' }}
+                        @if ($bayar->catatan)
+                            <span class="muted"> &bull; {{ $bayar->catatan }}</span>
+                        @endif
+                    </td>
+                    <td class="text-right" style="padding: 2px 0; font-weight: bold; color: #166534;">{{ Str::rupiah($bayar->jumlah) }}</td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+@endif
+
 @if ($invoice->catatan)
     <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #E2E8F0; font-size: 10px; color: #334155;">
         <div class="section-label">Catatan</div>

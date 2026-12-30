@@ -280,6 +280,34 @@
                 </div>
             @endif
 
+            @php $sisaTagihanModal = max(0, $totalInvoiceModal - $sudahDibayarModal); @endphp
+            @if ($sisaTagihanModal > 0)
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-medium text-slate-500 mr-1">Isi cepat:</span>
+                    <button
+                        type="button"
+                        wire:click="$set('jumlahBayar', {{ (int) round($sisaTagihanModal * 0.3) }}); $set('catatanBayar', 'DP 30%')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+                    >
+                        DP 30%
+                    </button>
+                    <button
+                        type="button"
+                        wire:click="$set('jumlahBayar', {{ (int) round($sisaTagihanModal * 0.5) }}); $set('catatanBayar', 'DP 50%')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1D4ED8] hover:bg-blue-100 cursor-pointer"
+                    >
+                        DP 50%
+                    </button>
+                    <button
+                        type="button"
+                        wire:click="$set('jumlahBayar', {{ $sisaTagihanModal }}); $set('catatanBayar', {{ $sudahDibayarModal > 0 ? "'Pelunasan'" : "''" }})"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                    >
+                        Lunasi Sisa
+                    </button>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <x-form.input
                     label="Jumlah Pembayaran (Rp)"

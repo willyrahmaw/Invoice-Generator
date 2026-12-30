@@ -82,7 +82,7 @@ class PublikInvoiceController extends Controller
 
     private function cariInvoicePublik(string $token): Invoice
     {
-        $invoice = Invoice::with(['items', 'usaha.user', 'klien'])
+        $invoice = Invoice::with(['items', 'usaha.user', 'klien', 'pembayarans'])
             ->where('token_publik', $token)
             ->first();
 

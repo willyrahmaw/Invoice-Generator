@@ -135,6 +135,25 @@
     </div>
 </div>
 
+@if ($invoice->pembayarans->isNotEmpty())
+    <div class="rounded-[10px] border border-emerald-200/80 bg-emerald-50/50 p-4 text-xs space-y-2">
+        <p class="font-semibold uppercase tracking-wider text-emerald-800">Riwayat Pembayaran</p>
+        <div class="divide-y divide-emerald-200/60">
+            @foreach ($invoice->pembayarans as $bayar)
+                <div class="py-1.5 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="font-medium text-[#0F172A]">{{ $bayar->tanggal_bayar?->translatedFormat('d F Y') ?? '-' }}</span>
+                        @if ($bayar->catatan)
+                            <span class="text-slate-600"> &bull; {{ $bayar->catatan }}</span>
+                        @endif
+                    </div>
+                    <span class="font-semibold text-emerald-800 tabular-nums">{{ Str::rupiah($bayar->jumlah) }}</span>
+                </div>
+            @endforeach
+        </div>
+    </div>
+@endif
+
 @if ($invoice->catatan)
     <div class="text-sm text-slate-600 whitespace-pre-line border-t border-slate-200/80 pt-4">
         <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Catatan</p>
