@@ -62,7 +62,7 @@
                                 @if (! empty($rekeningData['atas_nama_rekening'])) (a.n. {{ $rekeningData['atas_nama_rekening'] }}) @endif
                             </p>
                             @if (! empty($rekeningData['no_rekening']))
-                                <button type="button" x-on:click="navigator.clipboard?.writeText(@js($rekeningData['no_rekening'])); salinRek = true; setTimeout(() => salinRek = false, 2000)" class="px-2.5 py-1 rounded-[8px] border border-slate-300 bg-white text-xs font-semibold text-[#0F172A] hover:bg-slate-100 cursor-pointer">
+                                <button type="button" x-on:click="window.salinTeks(@js($rekeningData['no_rekening'])); salinRek = true; setTimeout(() => salinRek = false, 2000)" class="px-2.5 py-1 rounded-[8px] border border-slate-300 bg-white text-xs font-semibold text-[#0F172A] hover:bg-slate-100 cursor-pointer">
                                     <span x-show="!salinRek">Salin Rekening</span>
                                     <span x-show="salinRek" x-cloak class="text-emerald-700">Tersalin!</span>
                                 </button>
@@ -103,7 +103,7 @@
                 <span>Total</span>
                 <div class="flex items-center gap-2">
                     <span class="tabular-nums">{{ Str::rupiah($invoice->total) }}</span>
-                    <button type="button" x-on:click="navigator.clipboard?.writeText(@js((string) $invoice->sisaTagihan())); salinNom = true; setTimeout(() => salinNom = false, 2000)" class="px-2 py-0.5 rounded-full bg-white/90 text-[11px] font-semibold text-[#0F172A] cursor-pointer">
+                    <button type="button" x-on:click="window.salinTeks(@js((string) $invoice->sisaTagihan())); salinNom = true; setTimeout(() => salinNom = false, 2000)" class="px-2 py-0.5 rounded-full bg-white/90 text-[11px] font-semibold text-[#0F172A] cursor-pointer">
                         <span x-show="!salinNom">Salin</span>
                         <span x-show="salinNom" x-cloak class="text-emerald-700">Tersalin!</span>
                     </button>
@@ -114,7 +114,7 @@
                 <span>Total</span>
                 <div class="flex items-center gap-2">
                     <span class="tabular-nums">{{ Str::rupiah($invoice->total) }}</span>
-                    <button type="button" x-on:click="navigator.clipboard?.writeText(@js((string) $invoice->sisaTagihan())); salinNom = true; setTimeout(() => salinNom = false, 2000)" class="px-2 py-0.5 rounded-[6px] border border-slate-300 bg-white text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 cursor-pointer">
+                    <button type="button" x-on:click="window.salinTeks(@js((string) $invoice->sisaTagihan())); salinNom = true; setTimeout(() => salinNom = false, 2000)" class="px-2 py-0.5 rounded-[6px] border border-slate-300 bg-white text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 cursor-pointer">
                         <span x-show="!salinNom">Salin</span>
                         <span x-show="salinNom" x-cloak class="text-emerald-700">Tersalin!</span>
                     </button>

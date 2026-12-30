@@ -409,6 +409,7 @@
                 <label class="block text-xs font-medium text-slate-600">Tautan Invoice</label>
                 <div class="flex gap-2">
                     <input
+                        x-ref="shareInput"
                         type="text"
                         readonly
                         value="{{ $shareUrl }}"
@@ -418,7 +419,7 @@
                         type="button"
                         variant="secondary"
                         size="sm"
-                        x-on:click="navigator.clipboard?.writeText(@js($shareUrl)); disalin = true; setTimeout(() => disalin = false, 2000)"
+                        x-on:click="if (window.salinTeks($refs.shareInput.value)) { disalin = true; setTimeout(() => disalin = false, 2000); }"
                     >
                         <span x-show="!disalin">Salin</span>
                         <span x-show="disalin" x-cloak class="text-emerald-700">Tersalin!</span>

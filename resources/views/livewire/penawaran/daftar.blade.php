@@ -199,6 +199,7 @@
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Link Publik Penawaran</label>
                 <div class="flex gap-2">
                     <input
+                        x-ref="shareInput"
                         type="text"
                         readonly
                         value="{{ $linkPublik }}"
@@ -207,7 +208,7 @@
                     <x-ui.button
                         type="button"
                         size="sm"
-                        x-on:click="navigator.clipboard?.writeText(@js($linkPublik)); salin = true; setTimeout(() => salin = false, 2000)"
+                        x-on:click="if (window.salinTeks($refs.shareInput.value)) { salin = true; setTimeout(() => salin = false, 2000); }"
                     >
                         <span x-show="!salin">Salin</span>
                         <span x-show="salin" x-cloak>Tersalin!</span>

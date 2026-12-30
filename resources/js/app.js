@@ -306,6 +306,33 @@ window.formatTanggalId = function (tanggalStr) {
     });
 };
 
+window.salinTeks = function (teks) {
+    const nilai = String(teks ?? '');
+    if (!nilai) return false;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(nilai).catch(() => {});
+        return true;
+    }
+
+    const area = document.createElement('textarea');
+    area.value = nilai;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    let berhasil = false;
+    try {
+        berhasil = document.execCommand('copy');
+    } catch {
+        berhasil = false;
+    }
+    document.body.removeChild(area);
+    return berhasil;
+};
+
 window.canvasTtd = function (wireModel) {
     return {
         menggambar: false,
