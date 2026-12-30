@@ -71,7 +71,7 @@
         table { width: 100%; border-collapse: collapse; }
         .muted { color: #475569; font-size: 10px; }
         .section-label { font-size: 9px; font-weight: bold; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; margin-bottom: 4px; }
-        .text-right { text-align: right; }
+        .text-right, .items-table th.text-right { text-align: right; }
         .status-badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 9px; font-weight: bold; {{ $badgeStyle }} }
         .items-table { margin-top: 16px; border: {{ $tataLetak === 'korporat-grid' ? '1px solid #CBD5E1' : 'none' }}; border-top: {{ in_array($tataLetak, ['kreatif-kartu', 'minimalis', 'modern-split'], true) ? 'none' : '1px solid #CBD5E1' }}; border-bottom: {{ $tataLetak === 'kreatif-kartu' ? 'none' : '2px solid ' . ($tataLetak === 'modern-split' ? $tpl['aksen'] : '#CBD5E1') }}; }
         .items-table th { background-color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#FFFFFF' : $tpl['utama'] }}; color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#0F172A' : '#FFFFFF' }}; border-top: {{ $tataLetak === 'modern-split' ? '2px solid ' . $tpl['aksen'] : 'none' }}; border-bottom: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '2px solid ' . $tpl['aksen'] : 'none' }}; font-size: 10px; font-weight: bold; text-align: left; padding: 8px 9px; }
@@ -177,11 +177,11 @@
                 <td style="width: 30%; height: 6px; background-color: {{ $tpl['aksen'] }};"></td>
             </tr>
         </table>
-        <table style="border-bottom: 2px solid {{ $tpl['utama'] }}; padding-bottom: 10px;">
+        <table style="border-bottom: 2px solid {{ $tpl['utama'] }};">
             <tr>
                 @if ($logoFullPath)
-                    <td style="width: 16%; vertical-align: middle; padding-bottom: 10px;">
-                        <img src="{{ $logoFullPath }}" alt="Logo" style="max-height: 52px;">
+                    <td style="width: 68px; vertical-align: middle; padding-bottom: 10px; padding-right: 12px;">
+                        <img src="{{ $logoFullPath }}" alt="Logo" style="max-height: 50px; max-width: 64px;">
                     </td>
                 @endif
                 <td style="vertical-align: middle; padding-bottom: 10px;">
