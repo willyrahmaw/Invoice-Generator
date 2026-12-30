@@ -119,7 +119,13 @@ class PengaturanWebsite extends Component
 
         $this->logoExisting = $logoPath;
         $this->logoUpload = null;
-        $this->dispatch('toast', type: 'success', message: 'Pengaturan website berhasil disimpan.');
+
+        session()->flash('toast', [
+            'type' => 'success',
+            'message' => 'Pengaturan website berhasil disimpan.',
+        ]);
+
+        $this->redirect(route('admin.pengaturan-website'), navigate: false);
     }
 
     public function render()

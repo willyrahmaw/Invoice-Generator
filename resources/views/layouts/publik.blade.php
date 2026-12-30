@@ -1,9 +1,13 @@
+@php
+    $webConfig = \App\Models\PengaturanWebsite::ambil();
+    $namaApp = $webConfig->nama_aplikasi ?: config('app.name');
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? config('app.name') }}</title>
+    <title>{{ $title ?? $namaApp }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +20,7 @@
         {{ $slot }}
 
         <p class="text-center text-xs text-slate-500 mt-8">
-            Dibuat dengan {{ config('app.name') }}
+            Dibuat dengan {{ $namaApp }}
         </p>
     </div>
 </body>
