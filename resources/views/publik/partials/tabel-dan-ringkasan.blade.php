@@ -99,7 +99,7 @@
         @endif
 
         @if (in_array($tataLetak, ['modern-split', 'kreatif-kartu'], true))
-            <div x-data="{ salinNom: false }" class="flex items-center justify-between text-base font-bold px-4 py-2.5 rounded-full text-white" style="background-color: {{ $tataLetak === 'kreatif-kartu' ? $tpl['aksen'] : $tpl['utama'] }}; color: {{ $tataLetak === 'kreatif-kartu' ? '#0F172A' : '#FFFFFF' }};">
+            <div x-data="{ salinNom: false }" class="flex items-center justify-between text-base font-bold px-4 py-2.5 rounded-full text-white" style="background-color: {{ $tpl['utama'] }};">
                 <span>Total</span>
                 <div class="flex items-center gap-2">
                     <span class="tabular-nums">{{ Str::rupiah($invoice->total) }}</span>

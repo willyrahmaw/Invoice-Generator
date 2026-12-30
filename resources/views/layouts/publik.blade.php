@@ -14,6 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body class="bg-[#F8FAFC] text-[#0F172A] antialiased min-h-screen py-8 px-4">
     <div class="max-w-3xl mx-auto">
@@ -23,5 +24,6 @@
             Dibuat dengan {{ $namaApp }}
         </p>
     </div>
+    @livewireScripts
 </body>
 </html>
