@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable([
     'usaha_id',
     'nama',
+    'jenis_kelamin',
     'perusahaan',
     'email',
     'telepon',
@@ -29,5 +30,14 @@ class Klien extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function sapaan(): string
+    {
+        return match ($this->jenis_kelamin) {
+            'L' => 'Bapak',
+            'P' => 'Ibu',
+            default => 'Bapak/Ibu',
+        };
     }
 }

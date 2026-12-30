@@ -156,6 +156,17 @@ class Invoice extends Model
         return $this->klien?->nama ?? 'Klien tidak diketahui';
     }
 
+    public function sapaanKlien(): string
+    {
+        $jk = $this->snapshot_klien['jenis_kelamin'] ?? $this->klien?->jenis_kelamin;
+
+        return match ($jk) {
+            'L' => 'Bapak',
+            'P' => 'Ibu',
+            default => 'Bapak/Ibu',
+        };
+    }
+
     public function konfigurasiTemplate(): array
     {
         $kode = $this->template_invoice ?: ($this->usaha?->template_invoice ?? TemplateInvoice::KlasikNavy->value);

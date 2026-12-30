@@ -52,6 +52,8 @@ class Daftar extends Component
 
     public string $sharePesanWa = '';
 
+    public string $shareWaNomor = '';
+
     public bool $sharePublikAktif = true;
 
     public function updatedCari(): void
@@ -231,6 +233,7 @@ class Daftar extends Component
             $digits = '62'.substr($digits, 1);
         }
 
+        $sapaan = $invoice->sapaanKlien();
         $namaKlien = $invoice->namaKlienTampil();
         $sisaRp = 'Rp '.number_format($invoice->sisaTagihan(), 0, ',', '.');
         $jatuhTempo = $invoice->tanggal_jatuh_tempo?->translatedFormat('d F Y') ?? '-';
@@ -239,9 +242,9 @@ class Daftar extends Component
             : '';
 
         if ($invoice->isTerlambat()) {
-            $pesan = "Halo {$namaKlien}, kami ingin mengingatkan bahwa invoice {$invoice->nomor_invoice} dengan sisa tagihan {$sisaRp} telah melewati tanggal jatuh tempo ({$jatuhTempo}).";
+            $pesan = "Halo {$sapaan} {$namaKlien}, kami ingin mengingatkan bahwa invoice {$invoice->nomor_invoice} dengan sisa tagihan {$sisaRp} telah melewati tanggal jatuh tempo ({$jatuhTempo}).";
         } else {
-            $pesan = "Halo {$namaKlien}, sekadar pengingat ramah untuk invoice {$invoice->nomor_invoice} senilai {$sisaRp} dengan jatuh tempo pada {$jatuhTempo}.";
+            $pesan = "Halo {$sapaan} {$namaKlien}, sekadar pengingat ramah untuk invoice {$invoice->nomor_invoice} senilai {$sisaRp} dengan jatuh tempo pada {$jatuhTempo}.";
         }
 
         if ($link !== '') {
@@ -316,14 +319,24 @@ class Daftar extends Component
             return;
         }
 
+        $invoice->load('klien');
+
+        $telepon = $invoice->snapshot_klien['telepon'] ?? $invoice->klien?->telepon ?? '';
+        $digits = preg_replace('/\D+/', '', (string) $telepon) ?? '';
+        if (str_starts_with($digits, '0')) {
+            $digits = '62'.substr($digits, 1);
+        }
+
         $this->selectedInvoiceId = $invoice->id;
         $this->shareUrl = route('publik.invoice', $invoice->token_publik);
         $this->shareNomor = $invoice->nomor_invoice ?? '';
         $this->sharePublikAktif = $invoice->publik_aktif;
+        $this->shareWaNomor = $digits;
 
+        $sapaan = $invoice->sapaanKlien();
         $namaKlien = $invoice->namaKlienTampil();
         $total = 'Rp '.number_format($invoice->total, 0, ',', '.');
-        $this->sharePesanWa = "Halo {$namaKlien}, berikut invoice {$this->shareNomor} senilai {$total}. Anda dapat melihat dan mengunduh PDF melalui tautan ini: {$this->shareUrl}";
+        $this->sharePesanWa = "Halo {$sapaan} {$namaKlien}, berikut invoice {$this->shareNomor} senilai {$total}. Anda dapat melihat dan mengunduh PDF melalui tautan ini: {$this->shareUrl}";
 
         $this->dispatch('open-modal', 'modal-bagikan-invoice');
     }

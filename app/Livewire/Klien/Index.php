@@ -30,6 +30,8 @@ class Index extends Component
 
     public string $nama = '';
 
+    public string $jenis_kelamin = '';
+
     public string $perusahaan = '';
 
     public string $email = '';
@@ -51,7 +53,7 @@ class Index extends Component
     public function bukaModalTambah(): void
     {
         $this->authorize('create', Klien::class);
-        $this->reset(['editingId', 'nama', 'perusahaan', 'email', 'telepon', 'alamat', 'logoExisting', 'logoUpload']);
+        $this->reset(['editingId', 'nama', 'jenis_kelamin', 'perusahaan', 'email', 'telepon', 'alamat', 'logoExisting', 'logoUpload']);
         $this->resetValidation();
         $this->dispatch('open-modal', 'modal-form-klien');
     }
@@ -63,6 +65,7 @@ class Index extends Component
 
         $this->editingId = $klien->id;
         $this->nama = $klien->nama;
+        $this->jenis_kelamin = (string) ($klien->jenis_kelamin ?? '');
         $this->perusahaan = (string) ($klien->perusahaan ?? '');
         $this->email = (string) ($klien->email ?? '');
         $this->telepon = (string) ($klien->telepon ?? '');
@@ -101,6 +104,7 @@ class Index extends Component
 
         $validated = $this->validate([
             'nama' => ['required', 'string', 'max:255'],
+            'jenis_kelamin' => ['nullable', 'in:L,P'],
             'perusahaan' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'telepon' => ['nullable', 'string', 'max:50'],
@@ -127,6 +131,7 @@ class Index extends Component
 
             $klien->update([
                 'nama' => $validated['nama'],
+                'jenis_kelamin' => ($validated['jenis_kelamin'] ?? '') !== '' ? $validated['jenis_kelamin'] : null,
                 'perusahaan' => $validated['perusahaan'] ?: null,
                 'email' => $validated['email'] ?: null,
                 'telepon' => $validated['telepon'] ?: null,
@@ -145,6 +150,7 @@ class Index extends Component
             Klien::create([
                 'usaha_id' => $usaha->id,
                 'nama' => $validated['nama'],
+                'jenis_kelamin' => ($validated['jenis_kelamin'] ?? '') !== '' ? $validated['jenis_kelamin'] : null,
                 'perusahaan' => $validated['perusahaan'] ?: null,
                 'email' => $validated['email'] ?: null,
                 'telepon' => $validated['telepon'] ?: null,

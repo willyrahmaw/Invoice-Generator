@@ -821,6 +821,11 @@
                 placeholder="Contoh: Siti Aminah"
                 required
             />
+            <x-form.select label="Jenis Kelamin (Opsional)" name="klienBaruJenisKelamin" wire:model="klienBaruJenisKelamin">
+                <option value="">Tidak ditentukan (Bapak/Ibu)</option>
+                <option value="L">Laki-laki (Bapak)</option>
+                <option value="P">Perempuan (Ibu)</option>
+            </x-form.select>
             <x-form.input
                 label="Perusahaan / Instansi (Opsional)"
                 name="klienBaruPerusahaan"

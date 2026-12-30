@@ -427,12 +427,32 @@
                 </div>
             </div>
 
+            <div class="space-y-1.5" x-data="{ disalinPesan: false }">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-medium text-slate-600">Pesan WhatsApp (Bisa Diedit)</label>
+                    <button
+                        type="button"
+                        x-on:click="if (window.salinTeks($refs.sharePesanInput.value)) { disalinPesan = true; setTimeout(() => disalinPesan = false, 2000); }"
+                        class="text-[11px] font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                    >
+                        <span x-show="!disalinPesan">Salin Pesan</span>
+                        <span x-show="disalinPesan" x-cloak class="text-emerald-700">Pesan Tersalin!</span>
+                    </button>
+                </div>
+                <textarea
+                    x-ref="sharePesanInput"
+                    wire:model.live="sharePesanWa"
+                    rows="3"
+                    class="w-full rounded-[10px] border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 focus:border-[#0F172A] focus:outline-none"
+                ></textarea>
+            </div>
+
             <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
                 <x-ui.button type="button" variant="secondary" x-on:click="$dispatch('close-modal', 'modal-bagikan-invoice')">
                     Tutup
                 </x-ui.button>
                 <a
-                    href="https://wa.me/?text={{ urlencode($sharePesanWa) }}"
+                    href="https://wa.me/{{ $shareWaNomor }}?text={{ urlencode($sharePesanWa) }}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700"

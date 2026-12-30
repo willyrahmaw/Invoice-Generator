@@ -68,6 +68,8 @@ class Form extends Component
     // Quick-add klien
     public string $klienBaruNama = '';
 
+    public string $klienBaruJenisKelamin = '';
+
     public string $klienBaruPerusahaan = '';
 
     public string $klienBaruEmail = '';
@@ -181,6 +183,7 @@ class Form extends Component
 
         $validated = $this->validate([
             'klienBaruNama' => ['required', 'string', 'max:255'],
+            'klienBaruJenisKelamin' => ['nullable', 'in:L,P'],
             'klienBaruPerusahaan' => ['nullable', 'string', 'max:255'],
             'klienBaruEmail' => ['nullable', 'email', 'max:255'],
             'klienBaruTelepon' => ['nullable', 'string', 'max:50'],
@@ -200,6 +203,7 @@ class Form extends Component
         $klien = Klien::create([
             'usaha_id' => $usaha->id,
             'nama' => $validated['klienBaruNama'],
+            'jenis_kelamin' => ($validated['klienBaruJenisKelamin'] ?? '') !== '' ? $validated['klienBaruJenisKelamin'] : null,
             'perusahaan' => $validated['klienBaruPerusahaan'] ?: null,
             'email' => $validated['klienBaruEmail'] ?: null,
             'telepon' => $validated['klienBaruTelepon'] ?: null,
@@ -208,7 +212,7 @@ class Form extends Component
         ]);
 
         $this->klien_id = $klien->id;
-        $this->reset(['klienBaruNama', 'klienBaruPerusahaan', 'klienBaruEmail', 'klienBaruTelepon', 'klienBaruAlamat', 'klienBaruLogo']);
+        $this->reset(['klienBaruNama', 'klienBaruJenisKelamin', 'klienBaruPerusahaan', 'klienBaruEmail', 'klienBaruTelepon', 'klienBaruAlamat', 'klienBaruLogo']);
         $this->dispatch('close-modal', 'modal-klien-baru');
         $this->dispatch('toast', type: 'success', message: "Klien \"{$klien->nama}\" berhasil ditambahkan.");
     }
@@ -354,6 +358,7 @@ class Form extends Component
 
                 $invoice->snapshot_klien = $klien ? [
                     'nama' => $klien->nama,
+                    'jenis_kelamin' => $klien->jenis_kelamin,
                     'perusahaan' => $klien->perusahaan,
                     'email' => $klien->email,
                     'telepon' => $klien->telepon,

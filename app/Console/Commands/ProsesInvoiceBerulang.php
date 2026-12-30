@@ -81,6 +81,7 @@ class ProsesInvoiceBerulang extends Command
                     ] : null,
                     'snapshot_klien' => $terbitkan ? [
                         'nama' => $klien->nama,
+                        'jenis_kelamin' => $klien->jenis_kelamin,
                         'perusahaan' => $klien->perusahaan,
                         'email' => $klien->email,
                         'telepon' => $klien->telepon,
