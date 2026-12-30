@@ -38,7 +38,12 @@
 
                         <div class="pt-2 border-t border-slate-200/80 space-y-2">
                             <label class="block text-sm font-medium text-[#0F172A]">Logo Website (Opsional)</label>
-                            @if ($logoExisting)
+                            @if ($logoUpload && method_exists($logoUpload, 'temporaryUrl'))
+                                <div class="flex items-center gap-4 mb-2">
+                                    <img src="{{ $logoUpload->temporaryUrl() }}" alt="Pratinjau Logo Baru" class="h-12 rounded-[8px] border border-blue-200 p-1 bg-white object-contain">
+                                    <span class="text-xs font-medium text-[#1D4ED8]">Pratinjau logo baru (klik Simpan untuk menerapkan)</span>
+                                </div>
+                            @elseif ($logoExisting)
                                 <div class="flex items-center gap-4 mb-2">
                                     <img src="{{ asset('storage/' . $logoExisting) }}" alt="Logo Website" class="h-12 rounded-[8px] border border-slate-200 p-1 bg-white object-contain">
                                     <button type="button" wire:click="hapusLogo" class="text-xs font-medium text-rose-700 hover:underline cursor-pointer">
@@ -49,10 +54,11 @@
                             <input
                                 type="file"
                                 wire:model="logoUpload"
-                                accept="image/png,image/jpeg"
+                                accept="image/png,image/jpeg,image/webp"
                                 class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-[8px] file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0F172A] hover:file:bg-slate-200"
                             >
-                            <p class="text-xs text-slate-500">Format PNG atau JPG, maksimal 2 MB.</p>
+                            <p wire:loading wire:target="logoUpload" class="text-xs font-medium text-[#1D4ED8]">Mengunggah logo...</p>
+                            <p class="text-xs text-slate-500">Format PNG, JPG, atau WEBP, maksimal 2 MB.</p>
                             @error('logoUpload')
                                 <p class="text-xs text-rose-600">{{ $message }}</p>
                             @enderror
@@ -120,8 +126,9 @@
         </div>
 
         <div class="flex justify-end">
-            <x-ui.button type="submit" wire:loading.attr="disabled">
-                <span wire:loading.remove wire:target="simpan">Simpan Pengaturan Website</span>
+            <x-ui.button type="submit" wire:loading.attr="disabled" wire:target="simpan,logoUpload">
+                <span wire:loading.remove wire:target="simpan,logoUpload">Simpan Pengaturan Website</span>
+                <span wire:loading wire:target="logoUpload">Mengunggah logo...</span>
                 <span wire:loading wire:target="simpan">Menyimpan...</span>
             </x-ui.button>
         </div>

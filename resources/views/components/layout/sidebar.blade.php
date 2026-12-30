@@ -30,10 +30,17 @@
     <div :class="collapsed ? 'lg:justify-center lg:px-2' : 'justify-between px-4'" class="h-16 flex items-center border-b border-slate-200/80 shrink-0">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-[10px] bg-[#EFF6FF] border border-blue-200 flex items-center justify-center shrink-0 overflow-hidden">
-                @if ($usaha?->logo_path)
-                    <img src="{{ asset('storage/' . $usaha->logo_path) }}" alt="Logo {{ $usaha->nama_usaha }}" class="w-full h-full object-contain p-0.5 bg-white">
-                @elseif ($webConfig->logo_path)
-                    <img src="{{ asset('storage/' . $webConfig->logo_path) }}" alt="Logo {{ $webConfig->nama_aplikasi }}" class="w-full h-full object-contain p-0.5 bg-white">
+                @php
+                    $tampilkanLogoWebsite = (request()->routeIs('admin.*') || $isAdmin) && $webConfig->logo_path;
+                    $logoSidebar = $tampilkanLogoWebsite
+                        ? $webConfig->logo_path
+                        : ($usaha?->logo_path ?: $webConfig->logo_path);
+                    $altLogoSidebar = $tampilkanLogoWebsite || ! $usaha?->logo_path
+                        ? 'Logo ' . ($webConfig->nama_aplikasi ?: config('app.name'))
+                        : 'Logo ' . $usaha->nama_usaha;
+                @endphp
+                @if ($logoSidebar)
+                    <img src="{{ asset('storage/' . $logoSidebar) }}" alt="{{ $altLogoSidebar }}" class="w-full h-full object-contain p-0.5 bg-white">
                 @else
                     <svg class="w-5 h-5 text-[#1D4ED8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

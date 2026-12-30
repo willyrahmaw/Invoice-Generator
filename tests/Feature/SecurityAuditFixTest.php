@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Livewire\Admin\PengaturanWebsite as AdminPengaturanWebsite;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\LupaPassword;
 use App\Livewire\Pengaturan\Akun;
@@ -20,6 +21,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -207,5 +210,35 @@ class SecurityAuditFixTest extends TestCase
         PengaturanWebsite::query()->delete();
         $hasil = PengaturanWebsite::ambil();
         $this->assertFalse($hasil->registrasi_terbuka);
+    }
+
+    public function test_admin_bisa_upload_dan_menghapus_logo_website(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create([
+            'role' => Role::SuperAdmin,
+            'is_active' => true,
+            'email_verified_at' => now(),
+        ]);
+
+        $file = UploadedFile::fake()->image('logo-web.png', 200, 200);
+
+        Livewire::actingAs($admin)
+            ->test(AdminPengaturanWebsite::class)
+            ->set('nama_aplikasi', 'InvoiceKu')
+            ->set('logoUpload', $file)
+            ->call('simpan')
+            ->assertHasNoErrors();
+
+        $web = PengaturanWebsite::ambil();
+        $this->assertNotNull($web->logo_path);
+        Storage::disk('public')->assertExists($web->logo_path);
+
+        Livewire::actingAs($admin)
+            ->test(AdminPengaturanWebsite::class)
+            ->call('hapusLogo');
+
+        $this->assertNull(PengaturanWebsite::ambil()->logo_path);
     }
 }

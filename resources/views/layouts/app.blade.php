@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php $webConfig = \App\Models\PengaturanWebsite::ambil(); @endphp
     <title>{{ isset($title) ? $title . ' - ' . ($webConfig->nama_aplikasi ?: config('app.name')) : ($webConfig->nama_aplikasi ?: config('app.name')) }}</title>
+    @if ($webConfig->logo_path)
+        <link rel="icon" href="{{ asset('storage/' . $webConfig->logo_path) }}">
+    @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

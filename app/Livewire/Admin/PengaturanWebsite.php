@@ -79,11 +79,11 @@ class PengaturanWebsite extends Component
             'alamat_kantor' => ['nullable', 'string', 'max:500'],
             'footer_teks' => ['nullable', 'string', 'max:255'],
             'registrasi_terbuka' => ['boolean'],
-            'logoUpload' => ['nullable', 'image', 'mimes:png,jpg,jpeg', 'max:2048'],
+            'logoUpload' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
         ], [
             'nama_aplikasi.required' => 'Nama website / aplikasi wajib diisi.',
             'email_admin.email' => 'Format email admin tidak valid.',
-            'logoUpload.mimes' => 'Logo harus berformat PNG atau JPG.',
+            'logoUpload.mimes' => 'Logo harus berformat PNG, JPG, atau WEBP.',
             'logoUpload.max' => 'Ukuran logo maksimal 2 MB.',
         ]);
 
