@@ -407,8 +407,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-span-5 p-4 text-right bg-white">
-                                        <p class="text-2xl font-bold tracking-tight" :style="{ color: tpl.utama }">Invoice</p>
+                                    <div class="col-span-5 bg-white">
+                                        <div class="h-2" :style="{ backgroundColor: tpl.aksen }"></div>
+                                        <div class="p-4 text-right">
+                                            <p class="text-2xl font-bold tracking-tight" :style="{ color: tpl.utama }">Invoice</p>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -607,7 +610,7 @@
                                         @endif
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <span class="text-[10px] font-bold uppercase tracking-widest" :style="{ color: tpl.utama }">INVOICE</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest" :style="{ color: tpl.gaya_header === 'blok' ? '#FFFFFF' : tpl.utama }">INVOICE</span>
                                         <p class="text-xs font-bold mt-0.5">Otomatis</p>
                                     </div>
                                 </div>
@@ -672,11 +675,11 @@
                                                     class="px-2 py-2 text-center text-[10px] text-slate-500 border-r border-slate-200 tabular-nums"
                                                     x-text="String(idx + 1).padStart(2, '0')"
                                                 ></td>
-                                                <td class="px-2.5 py-2" :class="tpl.gaya_tabel === 'kotak' ? 'border-r border-slate-200' : ''">
+                                                <td class="px-2.5 py-2" :class="(tpl.gaya_tabel === 'kotak' || tpl.tata_letak === 'korporat-grid') ? 'border-r border-slate-200' : ''">
                                                     <p class="font-medium text-[#0F172A]" x-text="item.deskripsi || 'Item tanpa nama'"></p>
                                                     <p class="text-[10px] text-slate-500 tabular-nums" x-text="window.formatRupiah(item.harga_satuan) + (item.satuan ? ' / ' + item.satuan : '')"></p>
                                                 </td>
-                                                <td class="px-2.5 py-2 text-right tabular-nums text-slate-700" :class="tpl.gaya_tabel === 'kotak' ? 'border-r border-slate-200' : ''" x-text="item.jumlah || 0"></td>
+                                                <td class="px-2.5 py-2 text-right tabular-nums text-slate-700" :class="(tpl.gaya_tabel === 'kotak' || tpl.tata_letak === 'korporat-grid') ? 'border-r border-slate-200' : ''" x-text="item.jumlah || 0"></td>
                                                 <td class="px-2.5 py-2 text-right font-semibold tabular-nums" x-text="window.formatRupiah(subtotalItem(item))"></td>
                                             </tr>
                                         </template>
@@ -739,19 +742,14 @@
                                         <span class="font-medium tabular-nums" x-text="window.formatRupiah(jumlahPajak)"></span>
                                     </div>
 
-                                    <!-- Total Pill untuk modern-split & kreatif-kartu -->
-                                    <template x-if="['modern-split', 'kreatif-kartu'].includes(tpl.tata_letak)">
-                                        <div
-                                            class="flex justify-between items-center text-xs font-bold px-3 py-2 rounded-full mt-1"
-                                            :style="{
-                                                backgroundColor: tpl.tata_letak === 'kreatif-kartu' ? tpl.aksen : tpl.utama,
-                                                color: tpl.tata_letak === 'kreatif-kartu' ? '#0F172A' : '#FFFFFF'
-                                            }"
-                                        >
-                                            <span>Total</span>
-                                            <span class="tabular-nums" x-text="window.formatRupiah(total)"></span>
-                                        </div>
-                                    </template>
+                                    <div
+                                        x-show="['modern-split', 'kreatif-kartu'].includes(tpl.tata_letak)"
+                                        class="flex justify-between items-center text-xs font-bold px-3.5 py-2 rounded-full mt-1 text-white"
+                                        :style="{ backgroundColor: tpl.utama }"
+                                    >
+                                        <span>Total</span>
+                                        <span class="tabular-nums" x-text="window.formatRupiah(total)"></span>
+                                    </div>
 
                                     <!-- Total Garis untuk lainnya -->
                                     <template x-if="!['modern-split', 'kreatif-kartu'].includes(tpl.tata_letak)">

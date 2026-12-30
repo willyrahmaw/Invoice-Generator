@@ -16,20 +16,29 @@
         </tr>
     </thead>
     <tbody>
+        @php $pakaiKotak = $tpl['gaya_tabel'] === 'kotak' || $tataLetak === 'korporat-grid'; @endphp
         @foreach ($invoice->items as $idx => $item)
             <tr class="{{ $tpl['gaya_tabel'] === 'zebra' && $idx % 2 === 1 ? 'row-zebra' : '' }}">
                 @if ($tataLetak === 'korporat-grid')
                     <td style="text-align: center; color: #64748B;" class="cell-kotak">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</td>
                 @endif
-                <td class="{{ $tpl['gaya_tabel'] === 'kotak' ? 'cell-kotak' : '' }}">{{ $item->deskripsi }}</td>
-                <td class="text-right {{ $tpl['gaya_tabel'] === 'kotak' ? 'cell-kotak' : '' }}">
+                <td class="{{ $pakaiKotak ? 'cell-kotak' : '' }}">{{ $item->deskripsi }}</td>
+                <td class="text-right {{ $pakaiKotak ? 'cell-kotak' : '' }}">
                     {{ rtrim(rtrim(number_format((float) $item->jumlah, 2, ',', '.'), '0'), ',') }} {{ $item->satuan }}
                 </td>
-                <td class="text-right {{ $tpl['gaya_tabel'] === 'kotak' ? 'cell-kotak' : '' }}">{{ Str::rupiah($item->harga_satuan) }}</td>
+                <td class="text-right {{ $pakaiKotak ? 'cell-kotak' : '' }}">{{ Str::rupiah($item->harga_satuan) }}</td>
                 <td class="text-right"><strong>{{ Str::rupiah($item->subtotal) }}</strong></td>
             </tr>
         @endforeach
     </tbody>
+    @if ($tataLetak === 'korporat-grid')
+        <tfoot>
+            <tr style="background-color: #F8FAFC; font-weight: bold;">
+                <td colspan="4" class="text-right cell-kotak" style="padding: 7px 9px;">Jumlah Total Item</td>
+                <td class="text-right" style="padding: 7px 9px;">{{ Str::rupiah($invoice->subtotal) }}</td>
+            </tr>
+        </tfoot>
+    @endif
 </table>
 
 @if ($ringkasanSamping)
@@ -73,9 +82,9 @@
                         <tr><td class="muted">Pajak ({{ rtrim(rtrim(number_format((float) $invoice->tarif_pajak, 2, ',', '.'), '0'), ',') }}%)</td><td class="text-right">{{ Str::rupiah($invoice->jumlah_pajak) }}</td></tr>
                     @endif
                     @if (in_array($tataLetak, ['modern-split', 'kreatif-kartu'], true))
-                        <tr style="background-color: {{ $tataLetak === 'kreatif-kartu' ? $tpl['aksen'] : $tpl['utama'] }}; color: {{ $tataLetak === 'kreatif-kartu' ? '#0F172A' : '#FFFFFF' }}; font-weight: bold; font-size: 12.5px;">
-                            <td style="padding: 7px 9px;">Total</td>
-                            <td class="text-right" style="padding: 7px 9px;">{{ Str::rupiah($invoice->total) }}</td>
+                        <tr style="background-color: {{ $tpl['utama'] }}; color: #FFFFFF; font-weight: bold; font-size: 12.5px;">
+                            <td style="padding: 8px 11px; border-top-left-radius: 8px; border-bottom-left-radius: 8px;">Total</td>
+                            <td class="text-right" style="padding: 8px 11px; border-top-right-radius: 8px; border-bottom-right-radius: 8px;">{{ Str::rupiah($invoice->total) }}</td>
                         </tr>
                     @else
                         <tr class="summary-total"><td>Total</td><td class="text-right">{{ Str::rupiah($invoice->total) }}</td></tr>

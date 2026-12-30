@@ -73,10 +73,10 @@
         .section-label { font-size: 9px; font-weight: bold; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; margin-bottom: 4px; }
         .text-right { text-align: right; }
         .status-badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 9px; font-weight: bold; {{ $badgeStyle }} }
-        .items-table { margin-top: 16px; border: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? 'none' : '1px solid #CBD5E1' }}; border-top: {{ $tataLetak === 'kreatif-kartu' ? 'none' : '1px solid #CBD5E1' }}; border-bottom: 1px solid #CBD5E1; }
-        .items-table th { background-color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#FFFFFF' : $tpl['utama'] }}; color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#0F172A' : '#FFFFFF' }}; border-bottom: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '2px solid ' . $tpl['aksen'] : 'none' }}; font-size: 10px; font-weight: bold; text-align: left; padding: 8px 9px; }
+        .items-table { margin-top: 16px; border: {{ $tataLetak === 'korporat-grid' ? '1px solid #CBD5E1' : 'none' }}; border-top: {{ in_array($tataLetak, ['kreatif-kartu', 'minimalis', 'modern-split'], true) ? 'none' : '1px solid #CBD5E1' }}; border-bottom: {{ $tataLetak === 'kreatif-kartu' ? 'none' : '2px solid ' . ($tataLetak === 'modern-split' ? $tpl['aksen'] : '#CBD5E1') }}; }
+        .items-table th { background-color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#FFFFFF' : $tpl['utama'] }}; color: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '#0F172A' : '#FFFFFF' }}; border-top: {{ $tataLetak === 'modern-split' ? '2px solid ' . $tpl['aksen'] : 'none' }}; border-bottom: {{ in_array($tataLetak, ['minimalis', 'modern-split'], true) ? '2px solid ' . $tpl['aksen'] : 'none' }}; font-size: 10px; font-weight: bold; text-align: left; padding: 8px 9px; }
         .items-table td { padding: 8px 9px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
-        .cell-kotak { border-right: 1px solid #E2E8F0; }
+        .cell-kotak { border-right: 1px solid #CBD5E1; }
         .row-zebra { background-color: #F8FAFC; }
         .summary-table { width: 48%; margin-left: 52%; margin-top: 14px; }
         .summary-table td, .summary-table-full td { padding: 4px 6px; }
@@ -92,16 +92,22 @@
         <!-- GAYA 1: MODERN SPLIT BANNER -->
         <table>
             <tr>
-                <td style="width: 58%; background-color: {{ $tpl['utama'] }}; color: #FFFFFF; padding: 26px 28px;">
+                <td style="width: 58%; background-color: {{ $tpl['utama'] }}; color: #FFFFFF; padding: 26px 28px; vertical-align: middle;">
                     @if ($logoFullPath)
                         <img src="{{ $logoFullPath }}" alt="Logo" style="max-height: 44px; background: #FFFFFF; padding: 4px; border-radius: 6px; margin-bottom: 8px;"><br>
                     @endif
                     <div style="font-size: 18px; font-weight: bold;">{{ $usahaData['nama_usaha'] ?? '-' }}</div>
                     @if (! empty($usahaData['alamat'])) <div style="font-size: 10px; color: #E2E8F0; margin-top: 2px;">{{ $usahaData['alamat'] }}</div> @endif
+                    @if (! empty($usahaData['telepon']) || ! empty($usahaData['email']))
+                        <div style="font-size: 9.5px; color: #E2E8F0; margin-top: 3px;">{{ collect([$usahaData['telepon'] ?? null, $usahaData['email'] ?? null])->filter()->implode(' • ') }}</div>
+                    @endif
                 </td>
-                <td style="width: 42%; background-color: #FFFFFF; padding: 26px 28px; text-align: right; vertical-align: middle;">
-                    <div style="font-size: 28px; font-weight: bold; color: {{ $tpl['utama'] }};">Invoice</div>
-                    <span class="status-badge" style="margin-top: 4px;">{{ strtoupper($invoice->labelStatus()) }}</span>
+                <td style="width: 42%; background-color: #FFFFFF; padding: 0; text-align: right; vertical-align: top;">
+                    <div style="height: 8px; background-color: {{ $tpl['aksen'] }};"></div>
+                    <div style="padding: 20px 28px;">
+                        <div style="font-size: 28px; font-weight: bold; color: {{ $tpl['utama'] }};">Invoice</div>
+                        <span class="status-badge" style="margin-top: 4px;">{{ strtoupper($invoice->labelStatus()) }}</span>
+                    </div>
                 </td>
             </tr>
         </table>
@@ -128,15 +134,22 @@
         </div>
     @elseif ($tataLetak === 'kreatif-kartu')
         <!-- GAYA 2: KLEDO STYLE -->
+        <table style="margin-bottom: 10px;">
+            <tr>
+                <td style="width: 35%; height: 6px; background-color: {{ $tpl['utama'] }};"></td>
+                <td style="width: 20%; height: 6px; background-color: {{ $tpl['aksen'] }};"></td>
+                <td style="width: 45%; height: 6px; background-color: transparent;"></td>
+            </tr>
+        </table>
         <table>
             <tr>
                 <td style="width: 56%; vertical-align: top;">
                     @if ($logoFullPath) <img src="{{ $logoFullPath }}" alt="Logo" style="max-height: 46px; margin-bottom: 6px;"><br> @endif
-                    <div style="font-size: 16px; font-weight: bold;">{{ $usahaData['nama_usaha'] ?? '-' }}</div>
+                    <div style="font-size: 16px; font-weight: bold; color: {{ $tpl['utama'] }};">{{ $usahaData['nama_usaha'] ?? '-' }}</div>
                     @if (! empty($usahaData['alamat'])) <div class="muted">{{ $usahaData['alamat'] }}</div> @endif
                 </td>
                 <td style="width: 44%; vertical-align: top;">
-                    <div style="font-size: 22px; font-weight: bold; text-align: right; margin-bottom: 6px; letter-spacing: 1px;">INVOICE</div>
+                    <div style="font-size: 22px; font-weight: bold; text-align: right; margin-bottom: 6px; letter-spacing: 1px; color: #0F172A;">INVOICE</div>
                     <table style="border: 1px solid #94A3B8; font-size: 10px;">
                         <tr style="border-bottom: 1px solid #94A3B8;">
                             <td style="padding: 4px 8px; border-right: 1px solid #94A3B8; color: #475569;">Invoice</td>
@@ -158,7 +171,12 @@
         @include('pdf.partials.tabel-dan-ringkasan')
     @elseif ($tataLetak === 'korporat-grid')
         <!-- GAYA 3: BENGKEL / KORPORAT FORMAL -->
-        <div style="height: 6px; background-color: {{ $tpl['utama'] }}; margin-bottom: 14px;"></div>
+        <table style="margin-bottom: 12px;">
+            <tr>
+                <td style="width: 70%; height: 6px; background-color: {{ $tpl['utama'] }};"></td>
+                <td style="width: 30%; height: 6px; background-color: {{ $tpl['aksen'] }};"></td>
+            </tr>
+        </table>
         <table style="border-bottom: 2px solid {{ $tpl['utama'] }}; padding-bottom: 10px;">
             <tr>
                 @if ($logoFullPath)
@@ -186,13 +204,20 @@
             </tr>
         </table>
 
-        <div style="margin-top: 10px; padding: 10px 12px; background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px;">
-            <span class="muted">Nama Klien: <strong>{{ $klienData['nama'] ?? 'Klien' }}</strong></span>
-            @if (! empty($klienData['perusahaan'])) <span class="muted">({{ $klienData['perusahaan'] }})</span> @endif
-            @if (! empty($klienData['telepon']) || ! empty($klienData['alamat']))
-                <div class="muted" style="margin-top: 2px;">{{ collect([$klienData['telepon'] ?? null, $klienData['alamat'] ?? null])->filter()->implode(' | ') }}</div>
-            @endif
-        </div>
+        <table style="margin-top: 10px; background-color: #F8FAFC; border: 1px solid #CBD5E1; font-size: 10px;">
+            <tr>
+                <td style="width: 50%; padding: 7px 10px; border-right: 1px solid #CBD5E1; vertical-align: top;">
+                    <div><span class="muted">Kepada:</span> <strong>{{ $klienData['nama'] ?? 'Klien' }}</strong></div>
+                    @if (! empty($klienData['perusahaan'])) <div class="muted">Perusahaan: {{ $klienData['perusahaan'] }}</div> @endif
+                </td>
+                <td style="width: 50%; padding: 7px 10px; vertical-align: top;">
+                    <div><span class="muted">Jatuh Tempo:</span> <strong>{{ $invoice->tanggal_jatuh_tempo?->translatedFormat('d F Y') ?? '-' }}</strong></div>
+                    @if (! empty($klienData['telepon']) || ! empty($klienData['alamat']))
+                        <div class="muted">Kontak: {{ collect([$klienData['telepon'] ?? null, $klienData['alamat'] ?? null])->filter()->implode(' • ') }}</div>
+                    @endif
+                </td>
+            </tr>
+        </table>
 
         @include('pdf.partials.tabel-dan-ringkasan')
     @elseif ($tataLetak === 'eksekutif')
@@ -246,7 +271,7 @@
                         @if (! empty($usahaData['alamat'])) <div class="muted" style="color: {{ $tpl['header_text'] }}; opacity: 0.85;">{!! nl2br(e($usahaData['alamat'])) !!}</div> @endif
                     </td>
                     <td style="width: 40%; text-align: right; vertical-align: top;">
-                        <div style="font-size: 20px; font-weight: bold; color: {{ $tpl['utama'] }}; letter-spacing: 2px;">INVOICE</div>
+                        <div style="font-size: 20px; font-weight: bold; color: {{ $tpl['gaya_header'] === 'blok' ? '#FFFFFF' : $tpl['utama'] }}; letter-spacing: 2px;">INVOICE</div>
                         <div style="font-size: 12px; font-weight: bold; margin-top: 4px;">{{ $invoice->nomor_invoice ?? 'DRAF' }}</div>
                         <span class="status-badge" style="margin-top: 6px;">{{ strtoupper($invoice->labelStatus()) }}</span>
                     </td>
