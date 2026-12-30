@@ -61,6 +61,12 @@ class Invoice extends Model
                 $invoice->kode_unduh = Str::random(24);
             }
         });
+
+        static::retrieved(function (Invoice $invoice): void {
+            if (! $invoice->kode_unduh) {
+                $invoice->forceFill(['kode_unduh' => Str::random(24)])->saveQuietly();
+            }
+        });
     }
 
     protected function casts(): array

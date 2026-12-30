@@ -57,6 +57,12 @@ class Penawaran extends Model
                 $penawaran->kode_unduh = Str::random(24);
             }
         });
+
+        static::retrieved(function (Penawaran $penawaran): void {
+            if (! $penawaran->kode_unduh) {
+                $penawaran->forceFill(['kode_unduh' => Str::random(24)])->saveQuietly();
+            }
+        });
     }
 
     protected function casts(): array

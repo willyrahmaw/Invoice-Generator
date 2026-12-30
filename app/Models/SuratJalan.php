@@ -44,6 +44,12 @@ class SuratJalan extends Model
                 $suratJalan->token_publik = Str::random(32);
             }
         });
+
+        static::retrieved(function (SuratJalan $suratJalan): void {
+            if (! $suratJalan->token_publik) {
+                $suratJalan->forceFill(['token_publik' => Str::random(32)])->saveQuietly();
+            }
+        });
     }
 
     protected function casts(): array
