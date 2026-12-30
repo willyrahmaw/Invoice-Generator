@@ -62,6 +62,7 @@ class Form extends Component
 
     public ?string $ttdDataUrl = null;
 
+    #[\Livewire\Attributes\Locked]
     public ?string $ttdExistingPath = null;
 
     // Quick-add klien
@@ -291,7 +292,7 @@ class Form extends Component
             return;
         }
 
-        $ttdPath = $this->prosesTandaTangan($usaha);
+        $ttdPath = $this->prosesTandaTangan($usaha, $invoiceExist ?? null);
 
         $invoice = DB::transaction(function () use ($terbitkan, $usaha, $hasilHitung, $nomorInvoice, $ttdPath): Invoice {
             if ($this->invoiceId) {
@@ -387,7 +388,7 @@ class Form extends Component
         $this->redirectRoute('invoice.daftar', navigate: false);
     }
 
-    private function prosesTandaTangan(Usaha $usaha): ?string
+    private function prosesTandaTangan(Usaha $usaha, ?Invoice $invoice = null): ?string
     {
         if ($this->modeTtd === 'tanpa') {
             return null;
@@ -397,21 +398,18 @@ class Form extends Component
             return $this->ttdUpload->store('ttd-invoice', 'public');
         }
 
-        if ($this->modeTtd === 'gambar' && $this->ttdDataUrl && str_starts_with($this->ttdDataUrl, 'data:image/png;base64,')) {
-            $binary = base64_decode(substr($this->ttdDataUrl, strlen('data:image/png;base64,')), true);
-            if ($binary !== false) {
-                $path = 'ttd-invoice/'.Str::uuid().'.png';
-                Storage::disk('public')->put($path, $binary);
-
+        if ($this->modeTtd === 'gambar' && $this->ttdDataUrl) {
+            $path = \App\Services\KeamananHelper::simpanTtdBase64($this->ttdDataUrl, 'ttd-invoice');
+            if ($path !== null) {
                 return $path;
             }
         }
 
         if ($this->modeTtd === 'default') {
-            return $this->ttdExistingPath ?? $usaha->ttd_path;
+            return $invoice?->ttd_path ?? $usaha->ttd_path;
         }
 
-        return $this->ttdExistingPath;
+        return $invoice?->ttd_path;
     }
 
     public function render()

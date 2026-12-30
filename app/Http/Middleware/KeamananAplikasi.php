@@ -68,6 +68,17 @@ class KeamananAplikasi
         }
 
         if ($alasan = $this->deteksiAncaman($request)) {
+            if ($request->user() !== null && $request->isMethod('GET')) {
+                Log::warning('Permintaan GET mencurigakan dari pengguna terautentikasi ditolak tanpa ban IP.', [
+                    'ip' => $ip,
+                    'user_id' => $request->user()->id,
+                    'alasan' => $alasan,
+                    'path' => $request->path(),
+                ]);
+
+                return $this->responsIpDiblokir();
+            }
+
             BannedIp::ban($ip, $alasan, 'scripting_attack', $request->userAgent());
 
             Log::warning('Permintaan mencurigakan diblokir & IP di-ban oleh KeamananAplikasi.', [

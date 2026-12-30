@@ -77,12 +77,8 @@ class Index extends Component
         $ttdPath = null;
         if ($this->modeTtd === 'upload' && $this->ttdUpload) {
             $ttdPath = $this->ttdUpload->store('ttd-usaha', 'public');
-        } elseif ($this->modeTtd === 'gambar' && $this->ttdDataUrl && str_starts_with($this->ttdDataUrl, 'data:image/png;base64,')) {
-            $binary = base64_decode(substr($this->ttdDataUrl, strlen('data:image/png;base64,')), true);
-            if ($binary !== false) {
-                $ttdPath = 'ttd-usaha/'.Str::uuid().'.png';
-                Storage::disk('public')->put($ttdPath, $binary);
-            }
+        } elseif ($this->modeTtd === 'gambar' && $this->ttdDataUrl) {
+            $ttdPath = \App\Services\KeamananHelper::simpanTtdBase64($this->ttdDataUrl, 'ttd-usaha');
         }
 
         Usaha::create([

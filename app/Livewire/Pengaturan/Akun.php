@@ -83,9 +83,16 @@ class Akun extends Component
             'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
         ]);
 
-        $user->update([
+        $user->forceFill([
             'password' => Hash::make($validated['password']),
-        ]);
+            'remember_token' => \Illuminate\Support\Str::random(60),
+        ])->save();
+
+        session()->regenerate();
+        \Illuminate\Support\Facades\DB::table(config('session.table', 'sessions'))
+            ->where('user_id', $user->id)
+            ->where('id', '!=', session()->getId())
+            ->delete();
 
         $this->reset(['current_password', 'password', 'password_confirmation']);
         $this->dispatch('toast', type: 'success', message: 'Kata sandi berhasil diperbarui.');

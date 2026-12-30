@@ -1,0 +1,938 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "security-audit-unit-review",
+          "rules": [
+            {
+              "id": "idor",
+              "name": "idor",
+              "shortDescription": {
+                "text": "idor"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-639"
+                ]
+              }
+            },
+            {
+              "id": "denial-of-service",
+              "name": "denial-of-service",
+              "shortDescription": {
+                "text": "denial-of-service"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-755"
+                ]
+              }
+            },
+            {
+              "id": "csv-injection",
+              "name": "csv-injection",
+              "shortDescription": {
+                "text": "csv-injection"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-1236"
+                ]
+              }
+            },
+            {
+              "id": "path-traversal",
+              "name": "path-traversal",
+              "shortDescription": {
+                "text": "path-traversal"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-22"
+                ]
+              }
+            },
+            {
+              "id": "insufficient-session-expiration",
+              "name": "insufficient-session-expiration",
+              "shortDescription": {
+                "text": "insufficient-session-expiration"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-613"
+                ]
+              }
+            },
+            {
+              "id": "unrestricted-file-upload",
+              "name": "unrestricted-file-upload",
+              "shortDescription": {
+                "text": "unrestricted-file-upload"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-434"
+                ]
+              }
+            },
+            {
+              "id": "broken-access-control",
+              "name": "broken-access-control",
+              "shortDescription": {
+                "text": "broken-access-control"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-862"
+                ]
+              }
+            },
+            {
+              "id": "resource-exhaustion",
+              "name": "resource-exhaustion",
+              "shortDescription": {
+                "text": "resource-exhaustion"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-770"
+                ]
+              }
+            },
+            {
+              "id": "prompt-injection",
+              "name": "prompt-injection",
+              "shortDescription": {
+                "text": "prompt-injection"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-74"
+                ]
+              }
+            },
+            {
+              "id": "markdown-injection",
+              "name": "markdown-injection",
+              "shortDescription": {
+                "text": "markdown-injection"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-116"
+                ]
+              }
+            },
+            {
+              "id": "missing-limit",
+              "name": "missing-limit",
+              "shortDescription": {
+                "text": "missing-limit"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-770"
+                ]
+              }
+            },
+            {
+              "id": "user-enumeration",
+              "name": "user-enumeration",
+              "shortDescription": {
+                "text": "user-enumeration"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-204"
+                ]
+              }
+            },
+            {
+              "id": "missing-rate-limit",
+              "name": "missing-rate-limit",
+              "shortDescription": {
+                "text": "missing-rate-limit"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-799"
+                ]
+              }
+            },
+            {
+              "id": "race-condition",
+              "name": "race-condition",
+              "shortDescription": {
+                "text": "race-condition"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-362"
+                ]
+              }
+            },
+            {
+              "id": "unrestricted-upload",
+              "name": "unrestricted-upload",
+              "shortDescription": {
+                "text": "unrestricted-upload"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-434"
+                ]
+              }
+            },
+            {
+              "id": "fail-open-default",
+              "name": "fail-open-default",
+              "shortDescription": {
+                "text": "fail-open-default"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-636"
+                ]
+              }
+            },
+            {
+              "id": "insecure-cookie",
+              "name": "insecure-cookie",
+              "shortDescription": {
+                "text": "insecure-cookie"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-614"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "idor",
+          "level": "error",
+          "message": {
+            "text": "Cross-tenant staff account deactivation via unverified userId in hapusStaf. Any PemilikUsaha can deactivate and clear usaha_aktif_id for any Staf account belonging to another tenant by passing sequential user IDs. Missing control: Verification that $userId is an attached staff member of $usaha before looking up and deactivating the User record. Fix: Resolve the staff user through $staf = $usaha->stafs()->findOrFail($userId); before detaching and deactivating the account."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Pengaturan/Usaha.php"
+                },
+                "region": {
+                  "startLine": 480
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "41e31441e7e02bab5c655b180abe61a2"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "security-severity": "8.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "denial-of-service",
+          "level": "warning",
+          "message": {
+            "text": "Uncaught per-schedule exception in ProsesInvoiceBerulang aborts recurring invoices for all tenants. A single tenant's malformed or overflowing recurring invoice schedule crashes the scheduled invoice:proses-berulang command and prevents all subsequent tenants' due recurring invoices from being generated. Missing control: Per-schedule exception isolation (try/catch) and chunked iteration (chunkById) in ProsesInvoiceBerulang::handle(). Fix: Wrap each schedule's DB::transaction block in ProsesInvoiceBerulang::handle() in a try/catch (\\Throwable $e) that logs the error with the schedule ID and continues processing remaining schedules, and iterate using chunkById() instead of get()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Console/Commands/ProsesInvoiceBerulang.php"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "631c0a86c729849d719329dfece8833b"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "denial-of-service",
+          "level": "warning",
+          "message": {
+            "text": "Permanent IP ban triggered by unauthenticated GET requests. An attacker can permanently lock out a targeted user, administrator, or an entire shared NAT/corporate IP address from accessing the application until manually unbanned. Missing control: Permanent IP banning is triggered on any GET request without CSRF/intent verification, rate threshold, or expiration, and uses broad substring matching. Fix: Do not permanently ban IPs on single GET requests; require a rate threshold or temporary TTL for automated blocks, and avoid banning on generic query/path substrings."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Http/Middleware/KeamananAplikasi.php"
+                },
+                "region": {
+                  "startLine": 71
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bde4e8f11b335d460b9d01c7dae9ef89"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "csv-injection",
+          "level": "warning",
+          "message": {
+            "text": "CSV formula injection in user list export. When a Super Admin exports and opens the user list CSV in Excel or LibreOffice, attacker-controlled formulas execute on the administrator's workstation. Missing control: No neutralization of leading formula characters (=, +, -, @, \\t, \\r) before writing user-controlled strings to CSV. Fix: Sanitize every exported cell in eksporCsv() by prefixing values that start with =, +, -, @, \\t, or \\r with a single quote (') before passing them to fputcsv()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Admin/Panel.php"
+                },
+                "region": {
+                  "startLine": 330
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "04ed614747d151b50ddfbb80a9ba6e3d"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "csv-injection",
+          "level": "warning",
+          "message": {
+            "text": "CSV formula injection in visitor log export. When a Super Admin exports and opens the visitor log CSV in Excel or LibreOffice, attacker-controlled formulas execute on the administrator's workstation. Missing control: No neutralization or prefixing (e.g., prepending a single quote or tab) for cell values starting with formula characters (=, +, -, @, \\t, \\r) before writing to CSV. Fix: Sanitize every exported cell in eksporCsv() by prefixing values that start with =, +, -, @, \\t, or \\r with a single quote (') before passing them to fputcsv()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Admin/Visitor.php"
+                },
+                "region": {
+                  "startLine": 96
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a55496813d84001bc39519a9927128e8"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "level": "warning",
+          "message": {
+            "text": "Client-controlled ttdExistingPath allows arbitrary storage path reference on invoice. An attacker can reference another tenant's files under storage/app/public/ (such as signatures or transfer proofs) or traverse outside app/public during PDF rendering. Missing control: Locking $ttdExistingPath with #[Locked] or validating that the path belongs to the current invoice or the user's Usaha before saving. Fix: Add #[Locked] to $ttdExistingPath in app/Livewire/Invoice/Form.php and in prosesTandaTangan() only use the server-side $invoice->ttd_path or $usaha->ttd_path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Invoice/Form.php"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4514aba8ba7b8371e4c7b524022e5356"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "insufficient-session-expiration",
+          "level": "warning",
+          "message": {
+            "text": "Missing session invalidation on password change in ubahKataSandi. Existing attacker-held sessions or remember-me cookies remain valid after the user changes their password. Missing control: Session ID regeneration, remember_token rotation, and invalidation of other active sessions upon password change. Fix: Call session()->regenerate(), rotate remember_token, and invoke Auth::logoutOtherDevices($validated['password']) with AuthenticateSession middleware enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Pengaturan/Akun.php"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "142a6dd9a2c330b776d7d8d1623353d8"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "unrestricted-file-upload",
+          "level": "warning",
+          "message": {
+            "text": "Unvalidated qrisUpload stored to public disk in hapusLogo. An attacker can write arbitrary file types (such as .html or .svg, up to Livewire's 12 MB default temporary upload limit) to the public storage disk. Missing control: Validation of qrisUpload (image, mimes:png,jpg,jpeg, max:2048) before storing to the public disk, as done in simpan() at :273. Fix: Remove the stray qrisUpload storage logic from hapusLogo(), or validate qrisUpload with ['image', 'mimes:png,jpg,jpeg', 'max:2048'] before storing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Pengaturan/Usaha.php"
+                },
+                "region": {
+                  "startLine": 141
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dc1e6d7963617393efdef96516d5bf94"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "broken-access-control",
+          "level": "warning",
+          "message": {
+            "text": "Staf can delete recurring invoice schedules due to missing role check in InvoiceBerulangPolicy. A Staf user can delete recurring invoice schedules belonging to their assigned Usaha. Missing control: InvoiceBerulangPolicy::delete() omits the ! $user->isStaf() check that sibling policies (InvoicePolicy::delete at app/Policies/InvoicePolicy.php:30, KlienPolicy::delete at app/Policies/KlienPolicy.php:27, PenawaranPolicy::delete at app/Policies/PenawaranPolicy.php:22, PengeluaranPolicy::delete at app/Policies/PengeluaranPolicy.php:22, SuratJalanPolicy::delete at app/Policies/SuratJalanPolicy.php:22) enforce. Fix: Require ! $user->isStaf() in InvoiceBerulangPolicy::delete(): return ! $user->isStaf() && $user->usaha?->id === $jadwal->usaha_id;."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Policies/InvoiceBerulangPolicy.php"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "446f3cf10e8d58c9c53cdd649c5e5cc7"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "broken-access-control",
+          "level": "warning",
+          "message": {
+            "text": "Staf can delete products and services due to missing role check in ProdukPolicy. A Staf user can delete products or services belonging to their assigned Usaha. Missing control: ProdukPolicy::delete() omits the ! $user->isStaf() check enforced by sibling resource policies (InvoicePolicy::delete, KlienPolicy::delete, PenawaranPolicy::delete, PengeluaranPolicy::delete, SuratJalanPolicy::delete). Fix: Require ! $user->isStaf() in ProdukPolicy::delete(): return ! $user->isStaf() && $user->usaha?->id === $produk->usaha_id;."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Policies/ProdukPolicy.php"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5104c32bfaf0968e4321989af70067a9"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "csv-injection",
+          "level": "warning",
+          "message": {
+            "text": "CSV formula injection in business backup export. When the business owner downloads the backup archive and opens `laporan/04-penawaran-harga.csv` in Microsoft Excel, formula payloads in `catatan_klien` can execute arbitrary formulas or commands on the owner's machine. Missing control: Formula-triggering prefixes (`=`, `+`, `-`, `@`, `\\t`, `\\r`) are not neutralized before calling `fputcsv`. Fix: Sanitize string cell values in `BackupDataUsaha::buatCsv` before `fputcsv` by prefixing any value starting with `=`, `+`, `-`, `@`, `\\t`, or `\\r` with a single quote (`'`)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Services/BackupDataUsaha.php"
+                },
+                "region": {
+                  "startLine": 252
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9328dac6aa83f002ca6518fbfd9ad96c"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "security-severity": "5.5",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "level": "note",
+          "message": {
+            "text": "Unvalidated .gitmodules submodule paths passed to fs.existsSync and fs.readdirSync. A crafted `.gitmodules` can probe whether arbitrary directories outside `repo` exist and are empty (reported in `emptySubmodules`), or raise an uncaught `ENOTDIR`/`EACCES` exception in `fs.readdirSync` that aborts `advise`. Missing control: `execution()` does not validate that each submodule path `m` stays within `repo` (no `..` traversal or symlinks) or verify that the path is a directory before calling `fs.readdirSync`. Fix: Validate that `m` is a relative path without `..` segments that resolves inside `repo`, avoid following symlinks, and check `lstatSync(...).isDirectory()` with error handling before `fs.readdirSync`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/security-audit/advise.cjs"
+                },
+                "region": {
+                  "startLine": 133
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e5ab72fef85db4e65fc040df662ab3f5"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "resource-exhaustion",
+          "level": "note",
+          "message": {
+            "text": "Unbounded read and missing parent-symlink check in headTexts worktree mode. A large tracked file in the working tree can cause excessive memory consumption or OOM in build-packet.cjs, and a symlinked parent directory can cause a read outside the repository or blocking on a special file without --accept-symlinks. Missing control: headTexts does not use targetFiles.readTarget (which enforces maxBytes, checks parent directories for symlinks, and opens with O_NOFOLLOW/O_NONBLOCK); it reads the entire file into memory before slicing and does not check parent directories for symlinks. Fix: Use targetFiles.readTarget(top, f.path, { maxBytes: LIMITS.selectionFileBytes }) (or openTarget/readOpen with a size cap and parent-symlink check) instead of raw fs.lstatSync and fs.readFileSync in headTexts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/security-audit/diff-review/build-packet.cjs"
+                },
+                "region": {
+                  "startLine": 524
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0cfdc28f5e0f32374e66240c62e94b5b"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "prompt-injection",
+          "level": "note",
+          "message": {
+            "text": "Unsanitized entry id interpolated into entry-group prompt outside data fence. An attacker who controls an entry id in the inventory reply can inject newlines, markdown headings, and the === END OF ENTRY DATA === delimiter into the entry-group prompt. Missing control: gate.cleanText() is applied to e.id inside itemBlocks at cross-unit.cjs:709 and to o.field/o.reads/o.other at cross-unit.cjs:606,615-616, but is omitted for o.entry before writing to g001.md outside the backtick fence. Fix: Sanitize e.id with gate.cleanText(String(e.id || \"?\"), 20) when constructing outlier records in entryGroups() and formOutliers(), or in line() at cross-unit.cjs:712."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/security-audit/unit-review/cross-unit.cjs"
+                },
+                "region": {
+                  "startLine": 712
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c45cd20de51740cdba5e9878d6c8b4fa"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "markdown-injection",
+          "level": "note",
+          "message": {
+            "text": "Lockfile path in dependency gaps is rendered unescaped into FINAL-REPORT.md. A crafted path in the audited repository can inject arbitrary Markdown formatting or invisible/control characters into FINAL-REPORT.md. Missing control: file is not passed through gate.cleanText() or gate.md() before being written to the Markdown report, unlike the error message on the same line and finding fields in render(). Fix: Format file with gate.md(gate.cleanText(file, 300)) (or backtick-quote it with code()) at final-report.cjs:247."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/security-audit/unit-review/final-report.cjs"
+                },
+                "region": {
+                  "startLine": 247
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "70fcdda65e543daf93a476bbd126e951"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "missing-limit",
+          "level": "note",
+          "message": {
+            "text": "Per-finding normalisation in readUnit bypasses the findingsRead count limit. An oversized reviewer output with thousands of valid finding objects can cause excessive CPU time in O(n^2) deduplication and bloat findings.json and baseline.json. Missing control: readUnit() wraps each finding individually, bypassing gate.normaliseReview()'s LIMITS.findingsRead (300) check without enforcing any per-unit or total finding count limit. Fix: Check review.findings.length against a cap (such as gate.LIMITS.findingsRead) in readUnit() before iterating over review.findings."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/security-audit/unit-review/merge-units.cjs"
+                },
+                "region": {
+                  "startLine": 158
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e2c3dd35267b57967210ae41f5b2bf90"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "user-enumeration",
+          "level": "note",
+          "message": {
+            "text": "Deactivated account enumeration via login error message before password check. An unauthenticated attacker can probe email addresses to determine whether they belong to deactivated accounts. Missing control: Checking account active status only after password verification succeeds, or returning the generic authentication failure message when the password is not verified. Fix: Verify credentials with Auth::attempt() first, and only check !$user->is_active (and log out if inactive) after a valid password is provided."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Auth/Login.php"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9f8658ff8b58fbd8e99518d0386db19e"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "missing-rate-limit",
+          "level": "note",
+          "message": {
+            "text": "Password reset email trigger lacks per-recipient rate limit. An attacker rotating IPs (or sending up to 5 requests/minute from one IP) can repeatedly invalidate a victim's active reset OTPs and flood their inbox. Missing control: A cumulative rate limit keyed on the canonicalized recipient email address (e.g., Str::lower(trim($this->email))) in addition to the IP-based limit. Fix: Add a per-email RateLimiter check keyed on Str::lower(trim($this->email)) before creating OTP records and dispatching ResetPasswordOtpNotification."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Auth/LupaPassword.php"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4360f21e7d0d3518dcc52e291eaf6cfc"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "race-condition",
+          "level": "note",
+          "message": {
+            "text": "Non-atomic payment recording in konfirmasiLunas allows invoice overpayment. Concurrent payment submissions can both pass validation and record total_dibayar exceeding the invoice total. Missing control: DB::transaction() with Invoice::lockForUpdate() re-checking sisaTagihan() before inserting the payment and updating total_dibayar. Fix: Wrap the balance check, payment creation, and invoice update in DB::transaction() using Invoice::lockForUpdate()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Invoice/Daftar.php"
+                },
+                "region": {
+                  "startLine": 127
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e56088544f9c6070d251803b93ad6d04"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "unrestricted-upload",
+          "level": "note",
+          "message": {
+            "text": "Unbounded and unvalidated base64 signature upload in Invoice Form. An authenticated user can decode arbitrarily large base64 payloads in memory and store non-image binary files with a .png extension on the public disk. Missing control: Size limit (matching the 2 MB limit on ttdUpload) and image content validation (e.g., getimagesizefromstring() verifying IMAGETYPE_PNG) before writing to public storage. Fix: Enforce a maximum decoded byte size of 2 MB and verify getimagesizefromstring($binary) returns IMAGETYPE_PNG before calling Storage::disk('public')->put()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Invoice/Form.php"
+                },
+                "region": {
+                  "startLine": 400
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6af8d0dab87cee0b33ccb79228b62660"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "unrestricted-upload",
+          "level": "note",
+          "message": {
+            "text": "Unbounded and unvalidated base64 signature upload in Onboarding. An authenticated user can decode arbitrarily large base64 payloads in memory and store non-image binary files with a .png extension on the public disk. Missing control: Size limit (matching the 2 MB limit on ttdUpload) and image content validation (e.g., getimagesizefromstring() verifying IMAGETYPE_PNG) before writing to public storage. Fix: Enforce a maximum decoded byte size of 2 MB and verify getimagesizefromstring($binary) returns IMAGETYPE_PNG before calling Storage::disk('public')->put()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Onboarding/Index.php"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2a6ecdcbb5c8a7b6088c06b2cf51341"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "unrestricted-file-upload",
+          "level": "note",
+          "message": {
+            "text": "Unbounded and unvalidated base64 signature upload in ttdDataUrl. A user can write arbitrarily large or non-image binary files with a .png extension to public storage. Missing control: Decoded byte size limit (2 MB) and PNG image content verification on ttdDataUrl. Fix: Enforce a 2 MB maximum decoded size and verify getimagesizefromstring($binary) returns IMAGETYPE_PNG before storing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Livewire/Pengaturan/Usaha.php"
+                },
+                "region": {
+                  "startLine": 309
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1b7641e4f6505c7545dc1d85611b5cee"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "fail-open-default",
+          "level": "note",
+          "message": {
+            "text": "PengaturanWebsite::ambil() fails open to registrasi_terbuka=true on cache or lookup error. If an administrator has disabled public registration (registrasi_terbuka = false) and the cache store raises an exception, unauthenticated users can bypass the registration lock and create new accounts. Missing control: When Cache::remember() throws an exception (e.g., cache backend failure while the database is still available), PengaturanWebsite::ambil() does not fall back to a direct database query or fail closed with 'registrasi_terbuka' => false. Fix: On cache failure, attempt a direct database lookup first or default 'registrasi_terbuka' => false in the catch (Throwable) fallback at app/Models/PengaturanWebsite.php:46."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Models/PengaturanWebsite.php"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "54fdf0baa0b058033c18cda0af91e701"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        },
+        {
+          "ruleId": "race-condition",
+          "level": "note",
+          "message": {
+            "text": "Missing row lock allows duplicate invoice creation when converting a quotation. Two concurrent conversion requests can both pass the `invoice_id` check and create duplicate draft invoices for the same quotation. Missing control: The `Penawaran` row is not re-fetched with `lockForUpdate()` inside `DB::transaction` before checking `invoice_id`. Fix: Re-query `$penawaran = Penawaran::lockForUpdate()->findOrFail($penawaran->id)` at the start of the `DB::transaction` callback before checking `$penawaran->invoice_id`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/Services/KonversiPenawaranKeInvoice.php"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "821cb354bf92bb2fe605cea7e467d16c"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "security-severity": "3.0",
+            "second_check": "not-security"
+          }
+        },
+        {
+          "ruleId": "insecure-cookie",
+          "level": "note",
+          "message": {
+            "text": "Session cookie lacks Secure flag by default. A network attacker can trigger or intercept a plain HTTP request to the application domain and capture the victim's session cookie in cleartext. Missing control: The session cookie 'secure' option is not defaulted to true for non-local/HTTPS environments. Fix: Default 'secure' to true when not in local development, e.g. env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'), and document SESSION_SECURE_COOKIE in .env.example."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/session.php"
+                },
+                "region": {
+                  "startLine": 172
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "faded36a4b3130039d70486bd5bcb4e8"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "medium",
+            "security-severity": "3.0",
+            "second_check": "confirmed"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -249,7 +249,7 @@ class BackupDataUsaha
         fputcsv($stream, $header, ';');
 
         foreach ($rows as $row) {
-            fputcsv($stream, $row, ';');
+            fputcsv($stream, array_map([KeamananHelper::class, 'bersihkanSelCsv'], $row), ';');
         }
 
         rewind($stream);

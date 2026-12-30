@@ -49,6 +49,16 @@ class LupaPassword extends Component
             'email.email' => 'Format email tidak valid.',
         ]);
 
+        $emailThrottleKey = 'lupa-password-email:'.Str::lower(trim($this->email));
+        if (RateLimiter::tooManyAttempts($emailThrottleKey, 3)) {
+            $detik = RateLimiter::availableIn($emailThrottleKey);
+
+            throw ValidationException::withMessages([
+                'email' => "Terlalu banyak permintaan untuk email ini. Coba lagi dalam {$detik} detik.",
+            ]);
+        }
+        RateLimiter::hit($emailThrottleKey, 600);
+
         $user = User::where('email', $this->email)->first();
 
         if ($user) {

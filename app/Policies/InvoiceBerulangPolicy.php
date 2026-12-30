@@ -19,6 +19,6 @@ class InvoiceBerulangPolicy
 
     public function delete(User $user, InvoiceBerulang $jadwal): bool
     {
-        return $user->usaha?->id === $jadwal->usaha_id;
+        return ! $user->isStaf() && $user->usaha?->id === $jadwal->usaha_id;
     }
 }

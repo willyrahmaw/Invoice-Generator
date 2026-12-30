@@ -93,7 +93,7 @@ class Visitor extends Component
 
             foreach ($logs as $log) {
                 /** @var VisitorLog $log */
-                fputcsv($handle, [
+                fputcsv($handle, array_map([\App\Services\KeamananHelper::class, 'bersihkanSelCsv'], [
                     $log->created_at?->timezone('Asia/Jakarta')->format('Y-m-d H:i:s') ?? '-',
                     $log->ip_address,
                     $log->perangkat ?? '-',
@@ -102,7 +102,7 @@ class Visitor extends Component
                     $log->path,
                     $log->user?->name ?? 'Tamu',
                     $log->user_agent ?? '-',
-                ], ';');
+                ]), ';');
             }
 
             fclose($handle);

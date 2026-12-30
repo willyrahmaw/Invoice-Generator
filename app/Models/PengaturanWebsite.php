@@ -40,11 +40,19 @@ class PengaturanWebsite extends Model
                 ]);
             });
         } catch (Throwable) {
-            return new self([
-                'nama_aplikasi' => config('app.name', 'InvoiceUsaha'),
-                'tagline' => 'Pembuatan invoice sederhana untuk usaha kecil Indonesia',
-                'registrasi_terbuka' => true,
-            ]);
+            try {
+                return self::first() ?? new self([
+                    'nama_aplikasi' => config('app.name', 'InvoiceUsaha'),
+                    'tagline' => 'Pembuatan invoice sederhana untuk usaha kecil Indonesia',
+                    'registrasi_terbuka' => false,
+                ]);
+            } catch (Throwable) {
+                return new self([
+                    'nama_aplikasi' => config('app.name', 'InvoiceUsaha'),
+                    'tagline' => 'Pembuatan invoice sederhana untuk usaha kecil Indonesia',
+                    'registrasi_terbuka' => false,
+                ]);
+            }
         }
     }
 

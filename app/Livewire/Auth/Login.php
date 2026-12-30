@@ -46,16 +46,6 @@ class Login extends Component
             ]);
         }
 
-        $user = User::where('email', $this->email)->first();
-
-        if ($user && ! $user->is_active) {
-            RateLimiter::hit($throttleKey);
-
-            throw ValidationException::withMessages([
-                'email' => 'Akun Anda sedang dinonaktifkan. Silakan hubungi administrator.',
-            ]);
-        }
-
         if (! Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             RateLimiter::hit($throttleKey);
 
@@ -64,11 +54,20 @@ class Login extends Component
             ]);
         }
 
-        RateLimiter::clear($throttleKey);
-        session()->regenerate();
-
         /** @var User $loggedInUser */
         $loggedInUser = Auth::user();
+
+        if (! $loggedInUser->is_active) {
+            Auth::logout();
+            RateLimiter::hit($throttleKey);
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda sedang dinonaktifkan. Silakan hubungi administrator.',
+            ]);
+        }
+
+        RateLimiter::clear($throttleKey);
+        session()->regenerate();
         $loggedInUser->forceFill(['last_login_at' => now()])->save();
 
         $tujuan = $loggedInUser->isSuperAdmin() ? route('admin.panel') : route('dashboard');

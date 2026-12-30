@@ -133,14 +133,6 @@ class Usaha extends Component
 
         if ($usaha->logo_path) {
             Storage::disk('public')->delete($usaha->logo_path);
-            $qrisPath = $usaha->qris_path;
-            if ($this->qrisUpload) {
-                if ($qrisPath) {
-                    Storage::disk('public')->delete($qrisPath);
-                }
-                $qrisPath = $this->qrisUpload->store('qris-usaha', 'public');
-            }
-
             $usaha->update(['logo_path' => null]);
         }
 
@@ -243,7 +235,7 @@ class Usaha extends Component
         $this->dispatch('toast', type: 'success', message: 'Rekening dihapus.');
     }
 
-    private function sinkronRekeningUtama(\App\Models\Usaha $usaha): void
+    private function sinkronRekeningUtama(UsahaModel $usaha): void
     {
         $utama = $usaha->rekeningUsahas()->where('is_utama', true)->first()
             ?? $usaha->rekeningUsahas()->first();
@@ -305,12 +297,8 @@ class Usaha extends Component
             $ttdPath = null;
         } elseif ($this->modeTtd === 'upload' && $this->ttdUpload) {
             $ttdPath = $this->ttdUpload->store('ttd-usaha', 'public');
-        } elseif ($this->modeTtd === 'gambar' && $this->ttdDataUrl && str_starts_with($this->ttdDataUrl, 'data:image/png;base64,')) {
-            $binary = base64_decode(substr($this->ttdDataUrl, strlen('data:image/png;base64,')), true);
-            if ($binary !== false) {
-                $ttdPath = 'ttd-usaha/'.Str::uuid().'.png';
-                Storage::disk('public')->put($ttdPath, $binary);
-            }
+        } elseif ($this->modeTtd === 'gambar' && $this->ttdDataUrl) {
+            $ttdPath = \App\Services\KeamananHelper::simpanTtdBase64($this->ttdDataUrl, 'ttd-usaha') ?? $ttdPath;
         }
 
         $qrisPath = $usaha->qris_path;
@@ -382,6 +370,7 @@ class Usaha extends Component
 
     public function buatUsahaBaru(): void
     {
+        /** @var User|null $user */
         $user = Auth::user();
         if (! $user) {
             abort(403);
@@ -416,6 +405,7 @@ class Usaha extends Component
 
     public function aktifkanUsaha(int $usahaId): void
     {
+        /** @var User|null $user */
         $user = Auth::user();
         if (! $user) {
             abort(403);
@@ -475,14 +465,17 @@ class Usaha extends Component
         $usaha = Auth::user()?->usaha;
         $this->authorize('update', $usaha);
 
-        $usaha->stafs()->detach($userId);
+        $staf = $usaha->stafs()->findOrFail($userId);
+        $usaha->stafs()->detach($staf->id);
 
-        $staf = User::find($userId);
-        if ($staf && $staf->isStaf()) {
+        if ($staf->isStaf()) {
             $staf->update([
                 'usaha_aktif_id' => null,
                 'is_active' => false,
             ]);
+            \Illuminate\Support\Facades\DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $staf->id)
+                ->delete();
         }
 
         $this->dispatch('toast', type: 'success', message: 'Akses staf telah dicabut.');
@@ -490,6 +483,7 @@ class Usaha extends Component
 
     public function render()
     {
+        /** @var User|null $user */
         $user = Auth::user();
         $usaha = $user?->usaha;
 

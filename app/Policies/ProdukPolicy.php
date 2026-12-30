@@ -19,6 +19,6 @@ class ProdukPolicy
 
     public function delete(User $user, Produk $produk): bool
     {
-        return $user->usaha?->id === $produk->usaha_id;
+        return ! $user->isStaf() && $user->usaha?->id === $produk->usaha_id;
     }
 }

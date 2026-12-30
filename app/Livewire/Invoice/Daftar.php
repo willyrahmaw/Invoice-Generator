@@ -148,20 +148,41 @@ class Daftar extends Component
 
         $nominal = (int) $validated['jumlahBayar'];
 
-        $invoice->pembayarans()->create([
-            'jumlah' => $nominal,
-            'tanggal_bayar' => $validated['tanggalBayar'],
-            'catatan' => $validated['catatanBayar'] ?: null,
-        ]);
+        $invoice = \Illuminate\Support\Facades\DB::transaction(function () use ($invoice, $nominal, $validated): Invoice {
+            /** @var Invoice $locked */
+            $locked = Invoice::lockForUpdate()->findOrFail($invoice->id);
 
-        $totalDibayarBaru = $invoice->total_dibayar + $nominal;
-        $lunas = $totalDibayarBaru >= $invoice->total;
+            if ($locked->status !== StatusInvoice::BelumDibayar) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'jumlahBayar' => 'Status invoice sudah berubah dan tidak dapat dicatat pembayarannya.',
+                ]);
+            }
 
-        $invoice->update([
-            'total_dibayar' => $totalDibayarBaru,
-            'status' => $lunas ? StatusInvoice::Lunas : StatusInvoice::BelumDibayar,
-            'tanggal_bayar' => $lunas ? $validated['tanggalBayar'] : $invoice->tanggal_bayar,
-        ]);
+            if ($nominal > $locked->sisaTagihan()) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'jumlahBayar' => 'Jumlah pembayaran tidak boleh melebihi sisa tagihan.',
+                ]);
+            }
+
+            $locked->pembayarans()->create([
+                'jumlah' => $nominal,
+                'tanggal_bayar' => $validated['tanggalBayar'],
+                'catatan' => $validated['catatanBayar'] ?: null,
+            ]);
+
+            $totalDibayarBaru = $locked->total_dibayar + $nominal;
+            $lunas = $totalDibayarBaru >= $locked->total;
+
+            $locked->update([
+                'total_dibayar' => $totalDibayarBaru,
+                'status' => $lunas ? StatusInvoice::Lunas : StatusInvoice::BelumDibayar,
+                'tanggal_bayar' => $lunas ? $validated['tanggalBayar'] : $locked->tanggal_bayar,
+            ]);
+
+            return $locked->fresh();
+        });
+
+        $lunas = $invoice->status === StatusInvoice::Lunas;
 
         $this->dispatch('close-modal', 'modal-tandai-lunas');
 
@@ -358,7 +379,7 @@ class Daftar extends Component
 
             foreach ($invoices as $inv) {
                 /** @var Invoice $inv */
-                fputcsv($handle, [
+                fputcsv($handle, array_map([\App\Services\KeamananHelper::class, 'bersihkanSelCsv'], [
                     $inv->nomor_invoice ?? 'Draf #'.$inv->id,
                     $inv->tanggal_terbit?->format('Y-m-d') ?? '-',
                     $inv->tanggal_jatuh_tempo?->format('Y-m-d') ?? '-',
@@ -371,7 +392,7 @@ class Daftar extends Component
                     $inv->total_dibayar,
                     $inv->sisaTagihan(),
                     $inv->tanggal_bayar?->format('Y-m-d') ?? '-',
-                ], ';');
+                ]), ';');
             }
 
             fclose($handle);

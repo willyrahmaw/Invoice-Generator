@@ -112,12 +112,18 @@ class Panel extends Component
 
         $alasan = trim($this->bulkAlasan) ?: null;
 
+        $targetIds = $targets->pluck('id');
+
         User::where('role', Role::PemilikUsaha)
-            ->whereIn('id', $targets->pluck('id'))
+            ->whereIn('id', $targetIds)
             ->update([
                 'is_active' => false,
                 'alasan_nonaktif' => $alasan,
             ]);
+
+        \Illuminate\Support\Facades\DB::table(config('session.table', 'sessions'))
+            ->whereIn('user_id', $targetIds)
+            ->delete();
 
         $daftarEmail = $targets->pluck('email')->implode(', ');
         AdminAuditLog::create([
@@ -263,6 +269,12 @@ class Panel extends Component
             'alasan_nonaktif' => $statusBaru ? null : $alasan,
         ]);
 
+        if (! $statusBaru) {
+            \Illuminate\Support\Facades\DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $target->id)
+                ->delete();
+        }
+
         AdminAuditLog::create([
             'admin_id' => Auth::id(),
             'target_user_id' => $target->id,
@@ -327,7 +339,7 @@ class Panel extends Component
             fputcsv($out, ['Nama', 'Email', 'Nama Usaha', 'Status Akun', 'Verifikasi Email', 'Tanggal Daftar', 'Login Terakhir']);
 
             foreach ($rows as $row) {
-                fputcsv($out, [
+                fputcsv($out, array_map([\App\Services\KeamananHelper::class, 'bersihkanSelCsv'], [
                     $row->name,
                     $row->email,
                     $row->usaha?->nama_usaha ?? 'Belum onboarding',
@@ -335,7 +347,7 @@ class Panel extends Component
                     $row->email_verified_at ? 'Terverifikasi' : 'Belum',
                     $row->created_at?->format('Y-m-d H:i') ?? '-',
                     $row->last_login_at?->format('Y-m-d H:i') ?? 'Belum pernah',
-                ]);
+                ]));
             }
 
             fclose($out);

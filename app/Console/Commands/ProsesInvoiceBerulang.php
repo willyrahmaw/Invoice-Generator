@@ -20,28 +20,28 @@ class ProsesInvoiceBerulang extends Command
 
     public function handle(HitungInvoice $hitungInvoice, NomorInvoice $nomorInvoice): int
     {
-        $jadwals = InvoiceBerulang::with(['usaha.user', 'klien'])
-            ->where('is_active', true)
-            ->whereDate('tanggal_berikutnya', '<=', today())
-            ->get();
-
         $jumlahDiproses = 0;
 
-        foreach ($jadwals as $jadwal) {
-            /** @var InvoiceBerulang $jadwal */
-            $usaha = $jadwal->usaha;
-            $klien = $jadwal->klien;
+        InvoiceBerulang::with(['usaha.user', 'klien'])
+            ->where('is_active', true)
+            ->whereDate('tanggal_berikutnya', '<=', today())
+            ->chunkById(100, function ($jadwals) use (&$jumlahDiproses, $hitungInvoice, $nomorInvoice): void {
+                foreach ($jadwals as $jadwal) {
+                    /** @var InvoiceBerulang $jadwal */
+                    $usaha = $jadwal->usaha;
+                    $klien = $jadwal->klien;
 
-            if (! $usaha || ! $usaha->user?->is_active || ! $klien) {
-                continue;
-            }
+                    if (! $usaha || ! $usaha->user?->is_active || ! $klien) {
+                        continue;
+                    }
 
-            $items = $jadwal->items_json ?? [];
-            if (count($items) === 0) {
-                continue;
-            }
+                    $items = $jadwal->items_json ?? [];
+                    if (count($items) === 0) {
+                        continue;
+                    }
 
-            DB::transaction(function () use ($jadwal, $usaha, $klien, $items, $hitungInvoice, $nomorInvoice): void {
+                    try {
+                        DB::transaction(function () use ($jadwal, $usaha, $klien, $items, $hitungInvoice, $nomorInvoice): void {
                 $hasil = $hitungInvoice->hitung(
                     items: $items,
                     tipeDiskon: TipeDiskon::Nominal,
@@ -107,10 +107,18 @@ class ProsesInvoiceBerulang extends Command
                     'terakhir_dibuat_pada' => now(),
                     'tanggal_berikutnya' => $tanggalBerikutnya->toDateString(),
                 ]);
-            });
+                        });
 
-            $jumlahDiproses++;
-        }
+                        $jumlahDiproses++;
+                    } catch (\Throwable $e) {
+                        \Illuminate\Support\Facades\Log::error('Gagal memproses jadwal invoice berulang.', [
+                            'jadwal_id' => $jadwal->id,
+                            'usaha_id' => $usaha->id,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+            });
 
         $this->info("{$jumlahDiproses} jadwal invoice berulang berhasil diproses.");
 
