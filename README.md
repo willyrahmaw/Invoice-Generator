@@ -1,58 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# InvoiceUsaha — Generator Invoice SaaS untuk UMKM Indonesia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi SaaS pembuat invoice berbahasa Indonesia yang dirancang untuk pemilik usaha kecil di Indonesia agar dapat membuat, mengelola, dan mengirimkan invoice dalam hitungan menit tanpa perlu memahami akuntansi.
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 13, PHP 8.2+
+- **Frontend**: Livewire 4, Alpine.js (bawaan Livewire), Tailwind CSS v4
+- **Grafik & PDF**: Chart.js, `barryvdh/laravel-dompdf`
+- **Database**: MySQL / SQLite
+- **Zona Waktu**: `Asia/Jakarta`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Pemilik Usaha & Staf
+- **Dashboard Interaktif**: Ringkasan info box (Lunas, Belum Dibayar, Terlambat, Total Invoice), grafik pemasukan vs pengeluaran 12 bulan, dan 5 invoice terbaru.
+- **Buat & Edit Invoice**: Form dengan Live Preview langsung, **30 pilihan template & 6 tata letak** (`klasik`, `eksekutif`, `modern-split`, `minimalis`, `kreatif-kartu`, `korporat-grid`), item dinamis (kuantitas desimal), diskon (persen/nominal), pajak, tanda tangan digital (upload atau gambar di canvas), stempel usaha, multi-rekening, dan QRIS statis.
+- **Pembayaran Bertahap (DP / Cicilan)**: Catat pembayaran sebagian dengan tombol isi cepat (**DP 30%**, **DP 50%**, **Lunasi Sisa**), riwayat pembayaran otomatis tampil di halaman publik & PDF, serta **Kuitansi PDF** otomatis saat invoice berstatus Lunas.
+- **Produktivitas**: Duplikat invoice, katalog Produk/Jasa, **Invoice Berulang** otomatis (`invoice:proses-berulang`), **Penawaran Harga** (`/q/{token}` dengan persetujuan klien & konversi 1-klik ke Invoice), **Surat Jalan** (`/surat-jalan`), **Pengeluaran Usaha**, dan **Manajemen Klien** (termasuk logo klien dan jenis kelamin untuk sapaan WhatsApp otomatis Bapak/Ibu).
+- **Multi-Usaha, Staf, & Backup**: Satu pemilik dapat mengelola lebih dari satu usaha, mengundang akun Staf dengan hak akses terbatas, mengekspor rekap CSV, dan mengunduh **Backup Data `.zip`** (berisi seluruh file upload & laporan CSV).
+- **Bagikan via Link & WhatsApp**: Tautan publik aman dengan token acak yang dapat diaktifkan/dinonaktifkan, tombol salin instan, dan pesan WhatsApp otomatis dengan sapaan klien.
 
-## Learning Laravel
+### Pengalaman Klien (Tanpa Login)
+- **Halaman Publik Invoice (`/i/{token}`)**: Lihat rincian tagihan, riwayat pembayaran, salin nomor rekening & sisa tagihan 1-klik, lihat QRIS, unggah bukti transfer, dan unduh PDF Invoice atau Kuitansi.
+- **Halaman Publik Penawaran (`/q/{token}`)**: Tinjau penawaran harga, unduh PDF, dan setujui atau tolak penawaran secara langsung.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Panel Super Admin
+- **Statistik Platform & Kelola Pengguna**: Pantau total pengguna, usaha, dan invoice; cari pengguna; aktif/nonaktifkan akun (satuan maupun massal); kirim ulang verifikasi atau tautan reset kata sandi; ekspor CSV.
+- **Keamanan & Audit**: Log aktivitas admin (`AdminAuditLog`), pengumuman sistem global, log pengunjung (`VisitorLog`), daftar ban/unban IP (otomatis & manual), dan pengaturan identitas website.
+- **Keamanan Aplikasi**: Middleware `KeamananAplikasi`, `PastikanAktif`, `CekRole`, pembatasan domain email resmi saat pendaftaran (`EmailResmi`), OTP reset kata sandi berlaku 10 menit, dan otorisasi berbasis Laravel Policy.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi & Menjalankan Secara Lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **Clone & instal dependensi**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Agentic Development
+2. **Konfigurasi environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan koneksi database dan konfigurasi SMTP (`MAIL_*`) di `.env`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. **Migrasi database & storage link**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
 
-```bash
-composer require laravel/boost --dev
+4. **Build asset & jalankan server**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
 
-php artisan boost:install
-```
+## Perintah Artisan Penting
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- **Membuat akun Super Admin**:
+  ```bash
+  php artisan admin:buat
+  ```
+- **Memproses jadwal invoice berulang yang jatuh tempo**:
+  ```bash
+  php artisan invoice:proses-berulang
+  ```
 
-## Contributing
+## Pengujian & Screenshot Modul
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Menjalankan seluruh automated test**:
+  ```bash
+  php artisan test
+  ```
+- **Mengambil screenshot seluruh modul** (memerlukan Chrome/Edge terpasang):
+  ```bash
+  npm run screenshot
+  # Tambah --mobile untuk ukuran mobile, atau --owner-email / --owner-password untuk akun tertentu
+  npm run screenshot -- --mobile --owner-email=email@anda.com --owner-password=katasandi
+  ```
